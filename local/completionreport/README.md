@@ -7,7 +7,7 @@ A Moodle local plugin that provides a site-administration report showing the cou
 ## Features
 
 - Appears as **Site administration → Reports → User Completion Report**
-- Access restricted to users with the `local/completionreport:view` capability (granted to the Manager archetype by default; site administrators inherit it automatically)
+- Access restricted to site administrators by default (capability `local/completionreport:view` is specifically prohibited for the Manager archetype to ensure strictly admin access)
 - **Step 1** – Dropdown selector listing all active, non-guest site users ordered by last name
 - **Step 2** – Completion table for the selected user showing:
   - Course name (linked to the course page)
@@ -58,7 +58,7 @@ No plugin-specific settings are required. After installation:
 
 ### Granting access to non-admin users
 
-By default the capability is granted to the **Manager** role at system context. To grant it to another role:
+By default the capability is prohibited for the **Manager** role at system context to ensure strictly admin access. To grant it to another role:
 
 ```
 Site administration → Users → Permissions → Define roles → [Your role] → local/completionreport:view → Allow
@@ -170,19 +170,24 @@ The plugin is written to conform with the [Moodle coding style](https://docs.moo
 - `format_string()` applied to all course names before output
 - `has_capability()` / `require_capability()` for access control
 - `moodle_url` for all URL construction
-- `html_writer` and `html_table` for HTML output (no raw echo of HTML strings)
+- Uses Moodle Mustache templates for rendering output, separating logic from presentation
 - Namespaced class under `local_completionreport\` with PSR-4 autoloading
 - PHPDoc blocks on all classes, methods, and files
 
 To lint locally, install the [Moodle CodeChecker](https://moodle.org/plugins/local_codechecker) plugin and run:
 
 ```bash
-vendor/bin/phpcs --standard=moodle local/completionreport/
+local/codechecker/vendor/bin/phpcs --standard=moodle local/completionreport/
 ```
 
 ---
 
 ## Changelog
+
+### 1.1.0 (2026-04-02)
+- Restricted report access to site administrators only (prohibited manager access)
+- Refactored output to use Moodle Mustache templates
+- Cleaned up codebase to meet Moodle Coding Standards using `local_codechecker`
 
 ### 1.0.0 (2026-03-31)
 - Initial release

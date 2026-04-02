@@ -31,7 +31,6 @@ namespace local_completionreport;
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/completion/criteria/completion_criteria_activity.php');
 
 /**
  * Unit test suite for report_manager.
@@ -145,11 +144,11 @@ final class report_manager_test extends \advanced_testcase {
      */
     public function test_get_completion_data_returns_enrolled_courses_sorted(): void {
         $user    = $this->getDataGenerator()->create_user();
-        $courseZ = $this->getDataGenerator()->create_course(['fullname' => 'Zebra Course', 'enablecompletion' => 1]);
-        $courseA = $this->getDataGenerator()->create_course(['fullname' => 'Alpha Course', 'enablecompletion' => 1]);
+        $coursez = $this->getDataGenerator()->create_course(['fullname' => 'Zebra Course', 'enablecompletion' => 1]);
+        $coursea = $this->getDataGenerator()->create_course(['fullname' => 'Alpha Course', 'enablecompletion' => 1]);
 
-        $this->getDataGenerator()->enrol_user($user->id, $courseZ->id);
-        $this->getDataGenerator()->enrol_user($user->id, $courseA->id);
+        $this->getDataGenerator()->enrol_user($user->id, $coursez->id);
+        $this->getDataGenerator()->enrol_user($user->id, $coursea->id);
 
         $result = $this->manager->get_completion_data_for_user((int) $user->id);
 

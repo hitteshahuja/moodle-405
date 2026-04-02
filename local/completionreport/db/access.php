@@ -17,6 +17,8 @@
 /**
  * Capability definitions for local_completionreport.
  *
+ * Defines the access capabilities.
+ *
  * @package   local_completionreport
  * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,7 +31,7 @@ $capabilities = [
         'captype'      => 'read',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes'   => [
-            'manager' => CAP_ALLOW,
+            'manager' => CAP_PROHIBIT,
         ],
     ],
 ];
