@@ -21,7 +21,7 @@
  * Step 2 – userid param present: show completion table for that user.
  *
  * @package   local_completionreport
- * @copyright 2026 Your Name <you@example.com>
+ * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -69,7 +69,6 @@ if ($userid === 0) {
 
         echo $OUTPUT->render_from_template('local_completionreport/user_selector', $templatecontext);
     }
-
 } else {
     // ------------------------------------------------------------------ //
     // Step 2: Completion table for the selected user.

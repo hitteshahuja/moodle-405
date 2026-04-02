@@ -25,8 +25,10 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$ADMIN->add('reports', new admin_externalpage('reportcompletion',  
+$ADMIN->add('reports', new admin_externalpage(
+    'reportcompletion',
     get_string('completionreport', 'local_completionreport'),
-    "$CFG->wwwroot/local/completionreport/index.php"));
+    "$CFG->wwwroot/local/completionreport/index.php"
+));
 
 $settings = null;

@@ -19,7 +19,7 @@
  *
  * @package   local_completionreport
  * @category  test
- * @copyright 2026 Your Name <you@example.com>
+ * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -31,7 +31,6 @@ use Behat\Behat\Context\Context;
  * Step definitions for the completion report plugin.
  */
 class behat_local_completionreport extends behat_base {
-
     /**
      * Marks a course as completed for a user by directly writing to the DB.
      *
@@ -45,7 +44,7 @@ class behat_local_completionreport extends behat_base {
         global $DB;
 
         $course = $DB->get_record('course', ['fullname' => $coursename], '*', MUST_EXIST);
-        $user   = $DB->get_record('user',   ['username' => $username],   '*', MUST_EXIST);
+        $user   = $DB->get_record('user', ['username' => $username], '*', MUST_EXIST);
 
         $existing = $DB->get_record('course_completions', [
             'userid' => $user->id,

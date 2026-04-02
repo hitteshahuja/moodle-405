@@ -22,7 +22,7 @@
  *
  * @package   local_completionreport
  * @category  test
- * @copyright 2026 Your Name <you@example.com>
+ * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -38,8 +38,7 @@ require_once($CFG->dirroot . '/completion/criteria/completion_criteria_activity.
  *
  * @covers \local_completionreport\report_manager
  */
-class report_manager_test extends \advanced_testcase {
-
+final class report_manager_test extends \advanced_testcase {
     /** @var report_manager The class under test. */
     protected report_manager $manager;
 
@@ -60,8 +59,8 @@ class report_manager_test extends \advanced_testcase {
      * Test that get_all_users() returns created users, ordered by lastname.
      */
     public function test_get_all_users_returns_users_ordered_by_lastname(): void {
-        $this->getDataGenerator()->create_user(['lastname' => 'Zebra',  'firstname' => 'Alice']);
-        $this->getDataGenerator()->create_user(['lastname' => 'Adams',  'firstname' => 'Bob']);
+        $this->getDataGenerator()->create_user(['lastname' => 'Zebra', 'firstname' => 'Alice']);
+        $this->getDataGenerator()->create_user(['lastname' => 'Adams', 'firstname' => 'Bob']);
         $this->getDataGenerator()->create_user(['lastname' => 'Morris', 'firstname' => 'Carol']);
 
         $users     = $this->manager->get_all_users();

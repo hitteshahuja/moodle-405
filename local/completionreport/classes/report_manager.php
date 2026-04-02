@@ -21,7 +21,7 @@
  * independently of the page layer.
  *
  * @package   local_completionreport
- * @copyright 2026 Your Name <you@example.com>
+ * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -33,11 +33,10 @@ defined('MOODLE_INTERNAL') || die();
  * Provides data retrieval methods for the completion report.
  *
  * @package   local_completionreport
- * @copyright 2026 Your Name <you@example.com>
+ * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_manager {
-
     /**
      * Return all non-guest, non-deleted users on the site, ordered by lastname, firstname.
      *

@@ -18,23 +18,23 @@
  * Language strings for local_completionreport.
  *
  * @package   local_completionreport
- * @copyright 2026 Your Name <you@example.com>
+ * @copyright 2026 Hittesh Ahuja
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname']         = 'User Completion Report';
+$string['backtouserlist']     = '&laquo; Back to user list';
+$string['complete']           = 'Complete';
 $string['completionreport']   = 'User Completion Report';
-$string['selectuser']         = 'Select a user';
-$string['selectuser_help']    = 'Choose a user to view their course completion status.';
-$string['coursename']         = 'Course name';
+$string['completionreport:view'] = 'View user completion report';
 $string['completionstatus']   = 'Completion status';
 $string['completiontime']     = 'Date completed';
-$string['complete']           = 'Complete';
-$string['notcomplete']        = 'Not complete';
+$string['coursename']         = 'Course name';
 $string['nocourses']          = 'This user is not enrolled in any courses.';
+$string['notcomplete']        = 'Not complete';
 $string['nousers']            = 'There are no users on this site.';
+$string['pluginname']         = 'User Completion Report';
+$string['selectuser']         = 'Select a user';
+$string['selectuser_help']    = 'Choose a user to view their course completion status.';
 $string['viewreportfor']      = 'Viewing completion report for: {$a}';
-$string['backtouserlist']     = '&laquo; Back to user list';
-$string['completionreport:view'] = 'View user completion report';
