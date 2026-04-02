@@ -1,0 +1,13 @@
+<div class="local_completionreport_user_selector mt-3 mb-3">
+    <form action="{{{url}}}" method="get" class="form-inline">
+        <div class="form-group mb-2">
+            <label for="userid" class="mr-2">{{#str}} selectuser, local_completionreport {{/str}}</label>
+            <select name="userid" id="userid" class="custom-select mr-2">
+                {{#options}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                {{/options}}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary mb-2">{{#str}} view {{/str}}</button>
+    </form>
+</div>

@@ -1,0 +1,40 @@
+<div class="local_completionreport_report">
+    <div class="mb-3 mt-3">
+        <a href="{{{backurl}}}" class="btn btn-secondary">{{#str}} backtouserlist, local_completionreport {{/str}}</a>
+    </div>
+
+    <div class="mb-3">
+        <h3>{{fullname}}</h3>
+    </div>
+
+    {{#hasdata}}
+        <table class="generaltable table table-striped" id="local-completionreport-table">
+            <thead>
+                <tr>
+                    <th>{{#str}} coursename, local_completionreport {{/str}}</th>
+                    <th>{{#str}} completionstatus, local_completionreport {{/str}}</th>
+                    <th>{{#str}} completiontime, local_completionreport {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#completiondata}}
+                    <tr>
+                        <td><a href="{{{courseurl}}}">{{{coursename}}}</a></td>
+                        {{#completed}}
+                        <td><span class="alert alert-success">{{status}}</span></td>
+                        {{/completed}}
+                        {{^completed}}
+                        <td><span class="alert alert-danger">{{status}}</span></td>
+                        {{/completed}}
+                        <td>{{time}}</td>
+                    </tr>
+                {{/completiondata}}
+            </tbody>
+        </table>
+    {{/hasdata}}
+    {{^hasdata}}
+        <div class="alert alert-info">
+            {{#str}} nocourses, local_completionreport {{/str}}
+        </div>
+    {{/hasdata}}
+</div>
